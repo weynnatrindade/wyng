@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chamada da Igreja - Professor e Ranking das Classes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
+      min-height: 100vh;
+      color: #111827;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .topo {
+      text-align: center;
+      color: white;
+      margin-bottom: 24px;
+    }
+
+    .topo h1 {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .topo p {
+      opacity: 0.95;
+    }
+
+    .card {
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .login-option {
+      border: 2px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 20px;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+
+    .login-option:hover {
+      transform: translateY(-4px);
+      border-color: #2563eb;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.15);
+    }
+
+    .login-option h2 {
+      color: #1d4ed8;
+      margin-bottom: 10px;
+    }
+
+    .login-option p {
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: #64748b;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .painel-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .lista-alunos,
+    .lista-atividades,
+    .lista-classes {
+      display: grid;
+      gap: 12px;
+    }
+
+    .aluno-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #e5e7eb;
+      padding: 14px;
+      border-radius: 14px;
+      flex-wrap: wrap;
+    }
+
+    .aluno-info h4 {
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .aluno-info p {
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+
+    .acoes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .acoes button {
+      width: auto;
+      padding: 10px 14px;
+      margin: 0;
+    }
+
+    .presente { background: #16a34a !important; }
+    .falta { background: #dc2626 !important; }
+    .atraso { background: #d97706 !important; }
+
+    .resumo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .resumo-card {
+      background: #eff6ff;
+      border-left: 5px solid #2563eb;
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    .resumo-card h3 {
+      font-size: 1.6rem;
+      color: #1d4ed8;
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .mensagem {
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      font-weight: bold;
+    }
+
+    .erro {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .small {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-top: -8px;
+      margin-bottom: 14px;
+    }
+
+    .rodape {
+      text-align: center;
+      color: white;
+      margin-top: 14px;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .topo h1 {
+        font-size: 1.6rem;
+      }
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topo">
+      <h1>📖 Chamada da Igreja</h1>
+      <p>Sistema com acesso do professor e ranking das classes</p>
+    </div>
+
+    <section id="telaInicial" class="card">
+      <div class="grid">
+        <div class="login-option" onclick="mostrarLogin('professor')">
+          <h2>Acesso do Professor</h2>
+          <p>O professor faz o cadastro de alunos, atividades, classes e pontuação.</p>
+        </div>
+
+        <div class="login-option" onclick="mostrarLogin('ranking')">
+          <h2>Ranking das Classes</h2>
+          <p>Aqui aparece somente a pontuação geral de cada classe.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="loginProfessor" class="card hidden">
+      <h2>Login do Professor</h2>
+      <p class="small">Login padrão: <strong>professor</strong> | Senha padrão: <strong>1234</strong></p>
+      <input type="text" id="profUser" placeholder="Usuário" />
+      <input type="password" id="profPass" placeholder="Senha" />
+      <div id="msgProfessor"></div>
+      <button type="button" onclick="entrarProfessor()">Entrar como Professor</button>
+      <button type="button" class="btn-secondary" onclick="voltarInicio()">Voltar</button>
+    </section>
+
+    <section id="loginRanking" class="card hidden">
+      <h2>Acesso ao Ranking das Classes</h2>
+      <p class="small">Clique abaixo para visualizar apenas a pontuação das classes.</p>
+      <button type="button" onclick="abrirRanking()">Abrir ranking</button>
+      <button type="button" class="btn-secondary" onclick="voltarInicio()">Voltar</button>
+    </section>
+
+    <section id="painelProfessor" class="hidden">
+      <div class="card">
+        <div class="painel-topo">
+          <div>
+            <h2>Painel do Professor</h2>
+            <p>Gerencie alunos, classes, atividades e chamada.</p>
+          </div>
+          <div class="badge" id="dataHoje"></div>
+        </div>
+
+        <div class="grid">
+          <div>
+            <h3>Cadastrar aluno</h3>
+            <input type="text" id="novoAlunoNome" placeholder="Nome do aluno" />
+            <input type="text" id="novaTurma" placeholder="Turma / Classe / Ministério" />
+            <button type="button" onclick="adicionarAluno()">Adicionar aluno</button>
+          </div>
+
+          <div>
+            <h3>Cadastrar classe</h3>
+            <input type="text" id="novaClasseNome" placeholder="Nome da classe" />
+            <input type="text" id="novoProfessorClasse" placeholder="Professor / Moderador(a)" />
+            <input type="text" id="novoCoordenadorPG" placeholder="Coordenador de PG" />
+            <input type="text" id="novoSecretarioClasse" placeholder="Secretário(a)" />
+            <input type="text" id="novoRepresentanteComunhao" placeholder="Comunhão" />
+            <input type="text" id="novoRepresentanteRelacionamento" placeholder="Relacionamento" />
+            <input type="text" id="novoRepresentanteMissao" placeholder="Missão" />
+            <input type="text" id="novoRepresentanteDiscipulado" placeholder="Discipulado" />
+            <input type="text" id="novoRepresentanteEconomo" placeholder="Ecônomo" />
+            <button type="button" onclick="adicionarClasse()">Adicionar classe</button>
+          </div>
+
+          <div>
+            <h3>Cadastrar atividade</h3>
+            <input type="text" id="novaAtividadeNomeProfessor" placeholder="Nome da atividade" />
+            <input type="number" id="novaAtividadePontosProfessor" placeholder="Pontos da atividade" min="1" />
+            <button type="button" onclick="adicionarAtividadeProfessor()">Adicionar atividade</button>
+          </div>
+
+          <div>
+            <h3>Pontuar classe</h3>
+            <select id="selectClasseProfessor"></select>
+            <select id="selectAtividadeProfessor"></select>
+            <button type="button" onclick="marcarAtividadeClasseProfessor()">Somar pontos à classe</button>
+
+            <h3>Oferta (R$)</h3>
+            <select id="selectClasseOferta"></select>
+            <input type="number" id="valorOferta" placeholder="Valor da oferta (R$)" min="1" step="1" />
+            <button type="button" onclick="somarOfertaClasse()">Adicionar pontos pela oferta</button>
+          </div>
+
+          <div>
+            <h3>Configurações</h3>
+            <button type="button" onclick="salvarChamadaDia()">Salvar chamada do dia</button>
+            <button type="button" class="btn-secondary" onclick="exportarDados()">Exportar dados</button>
+            <button type="button" class="btn-danger" onclick="limparTudo()">Apagar tudo</button>
+          </div>
+        </div>
+
+        <div class="resumo">
+          <div class="resumo-card">
+            <h3 id="totalAlunos">0</h3>
+            <p>Total de alunos</p>
+          </div>
+          <div class="resumo-card">
+            <h3 id="totalPresentes">0</h3>
+            <p>Presentes</p>
+          </div>
+          <div class="resumo-card">
+            <h3 id="totalFaltas">0</h3>
+            <p>Faltas</p>
+          </div>
+          <div class="resumo-card">
+            <h3 id="totalAtrasos">0</h3>
+            <p>Atrasos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Lista de alunos</h3>
+        <div id="listaAlunos" class="lista-alunos"></div>
+      </div>
+
+      <div class="card">
+        <h3>Classes cadastradas</h3>
+        <div id="listaClasses" class="lista-classes"></div>
+      </div>
+
+      <div class="card">
+        <h3>Atividades cadastradas</h3>
+        <div id="listaAtividadesProfessor" class="lista-atividades"></div>
+      </div>
+
+      <div class="card">
+        <h3>Relatório do dia</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Turma</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaRelatorio"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn-secondary" onclick="sair()">Sair</button>
+      </div>
+    </section>
+
+    <section id="painelRanking" class="card hidden">
+      <div class="painel-topo">
+        <div>
+          <h2>Ranking das Classes</h2>
+          <p>Visualização da pontuação geral por classe</p>
+        </div>
+        <div class="badge">Classificação</div>
+      </div>
+
+      <div class="card" style="margin-top:16px; padding:18px;">
+        <h3>Classificação geral das classes</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Posição</th>
+                <th>Classe</th>
+                <th>Pontos</th>
+                <th>Atividades concluídas</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaRanking"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <button type="button" class="btn-secondary" onclick="sair()">Sair</button>
+    </section>
+
+    <div class="rodape">Sistema simples em um único arquivo HTML</div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'igreja_chamada_dados_v5';
+
+    let dados = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+    if (!dados) {
+      dados = {
+        atividades: [
+          { nome: 'PRESENÇA', pontos: 50 },
+          { nome: 'ESTUDOS DIÁRIOS', pontos: 30 },
+          { nome: 'ANO BÍBLICO', pontos: 50 },
+          { nome: 'ESPÍRITO DE PROFECIA', pontos: 50 },
+          { nome: 'CULTO NO LAR', pontos: 60 },
+          { nome: 'M.C.I Meta Crucialmente Importante', pontos: 70 },
+          { nome: 'PACTUANTES', pontos: 100 },
+          { nome: 'LIÇÃO', pontos: 80 },
+          { nome: 'OFERTA (R$ 1,00 = 1)', pontos: 1 },
+          { nome: 'VISITAS 1° VEZ', pontos: 100 },
+          { nome: 'PESSOAS AUXILIADAS', pontos: 20 },
+          { nome: 'PEQUENOS GRUPOS', pontos: 40 },
+          { nome: 'ALMOÇO JUNTOS', pontos: 80 },
+          { nome: 'REALIZAÇÃO DA E. SABATINA', pontos: 100 },
+          { nome: 'CLASSE DE EXTENÇÃO', pontos: 80 },
+          { nome: 'PROGRAMA ALÍVIO', pontos: 70 },
+          { nome: 'DUPLAS MISSIONÁRIAS', pontos: 70 },
+          { nome: 'IMPRESSOS DISTRIBUÍDOS', pontos: 1 },
+          { nome: 'CONTATOS MISSIONÁRIOS', pontos: 30 },
+          { nome: 'VISITAS MISSIONÁRIAS', pontos: 60 },
+          { nome: 'INSCRIÇÃO-ESTUDO BÍBLICO', pontos: 70 },
+          { nome: 'ESTUDOS BÍBLICOS', pontos: 100 },
+          { nome: 'BATISMO', pontos: 500 }
+        ],
+        classes: [
+          {
+            nome: 'Juvenis',
+            professor: 'Professor 1',
+            coordenadorPG: 'Coordenador 1',
+            secretario: 'Secretário 1',
+            comunhao: 'Responsável 1',
+            relacionamento: 'Responsável 2',
+            missao: 'Responsável 3',
+            discipulado: 'Responsável 4',
+            economo: 'Responsável 5',
+            pontos: 130,
+            concluidas: ['PRESENÇA', 'ESTUDOS DIÁRIOS', 'ANO BÍBLICO']
+          },
+          {
+            nome: 'Adolescentes',
+            professor: 'Professor 2',
+            coordenadorPG: 'Coordenador 2',
+            secretario: 'Secretário 2',
+            comunhao: 'Responsável 1',
+            relacionamento: 'Responsável 2',
+            missao: 'Responsável 3',
+            discipulado: 'Responsável 4',
+            economo: 'Responsável 5',
+            pontos: 80,
+            concluidas: ['PRESENÇA', 'LIÇÃO']
+          },
+          {
+            nome: 'Crianças',
+            professor: 'Professor 3',
+            coordenadorPG: 'Coordenador 3',
+            secretario: 'Secretário 3',
+            comunhao: 'Responsável 1',
+            relacionamento: 'Responsável 2',
+            missao: 'Responsável 3',
+            discipulado: 'Responsável 4',
+            economo: 'Responsável 5',
+            pontos: 50,
+            concluidas: ['PRESENÇA']
+          }
+        ],
+        alunos: [
+          { nome: 'Maria Souza', turma: 'Juvenis', status: 'Presente', historico: [] },
+          { nome: 'João Lima', turma: 'Adolescentes', status: 'Falta', historico: [] },
+          { nome: 'Ana Clara', turma: 'Crianças', status: 'Atraso', historico: [] }
+        ]
+      };
+      salvarDados();
+    }
+
+    if (!Array.isArray(dados.classes)) dados.classes = [];
+    if (!Array.isArray(dados.atividades)) dados.atividades = [];
+    if (!Array.isArray(dados.alunos)) dados.alunos = [];
+    salvarDados();
+
+    function salvarDados() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+    }
+
+    function esconderTelas() {
+      document.getElementById('telaInicial').classList.add('hidden');
+      document.getElementById('loginProfessor').classList.add('hidden');
+      document.getElementById('loginRanking').classList.add('hidden');
+      document.getElementById('painelProfessor').classList.add('hidden');
+      document.getElementById('painelRanking').classList.add('hidden');
+    }
+
+    function mostrarLogin(tipo) {
+      esconderTelas();
+      if (tipo === 'professor') {
+        document.getElementById('loginProfessor').classList.remove('hidden');
+      } else if (tipo === 'ranking') {
+        document.getElementById('loginRanking').classList.remove('hidden');
+      }
+    }
+
+    function voltarInicio() {
+      esconderTelas();
+      document.getElementById('telaInicial').classList.remove('hidden');
+      limparMensagens();
+    }
+
+    function limparMensagens() {
+      const msgProfessor = document.getElementById('msgProfessor');
+      if (msgProfessor) msgProfessor.innerHTML = '';
+    }
+
+    function entrarProfessor() {
+      const user = document.getElementById('profUser').value.trim();
+      const pass = document.getElementById('profPass').value.trim();
+      const msg = document.getElementById('msgProfessor');
+
+      if (user === 'professor' && pass === '1234') {
+        esconderTelas();
+        document.getElementById('painelProfessor').classList.remove('hidden');
+        atualizarPainelProfessor();
+      } else {
+        msg.innerHTML = '<div class="mensagem erro">Usuário ou senha incorretos.</div>';
+      }
+    }
+
+    function abrirRanking() {
+      esconderTelas();
+      document.getElementById('painelRanking').classList.remove('hidden');
+      atualizarRanking();
+    }
+
+    function sair() {
+      document.getElementById('profUser').value = '';
+      document.getElementById('profPass').value = '';
+      voltarInicio();
+    }
+
+    function adicionarAluno() {
+      const nome = document.getElementById('novoAlunoNome').value.trim();
+      const turma = document.getElementById('novaTurma').value.trim();
+
+      if (!nome || !turma) {
+        alert('Preencha o nome e a turma do aluno.');
+        return;
+      }
+
+      dados.alunos.push({ nome: nome, turma: turma, status: 'Falta', historico: [] });
+      document.getElementById('novoAlunoNome').value = '';
+      document.getElementById('novaTurma').value = '';
+      salvarDados();
+      atualizarPainelProfessor();
+    }
+
+    function adicionarClasse() {
+      const nome = document.getElementById('novaClasseNome').value.trim();
+      if (!nome) {
+        alert('Preencha o nome da classe.');
+        return;
+      }
+
+      dados.classes.push({
+        nome: nome,
+        professor: document.getElementById('novoProfessorClasse').value.trim(),
+        coordenadorPG: document.getElementById('novoCoordenadorPG').value.trim(),
+        secretario: document.getElementById('novoSecretarioClasse').value.trim(),
+        comunhao: document.getElementById('novoRepresentanteComunhao').value.trim(),
+        relacionamento: document.getElementById('novoRepresentanteRelacionamento').value.trim(),
+        missao: document.getElementById('novoRepresentanteMissao').value.trim(),
+        discipulado: document.getElementById('novoRepresentanteDiscipulado').value.trim(),
+        economo: document.getElementById('novoRepresentanteEconomo').value.trim(),
+        pontos: 0,
+        concluidas: []
+      });
+      document.getElementById('novaClasseNome').value = '';
+      document.getElementById('novoProfessorClasse').value = '';
+      document.getElementById('novoCoordenadorPG').value = '';
+      document.getElementById('novoSecretarioClasse').value = '';
+      document.getElementById('novoRepresentanteComunhao').value = '';
+      document.getElementById('novoRepresentanteRelacionamento').value = '';
+      document.getElementById('novoRepresentanteMissao').value = '';
+      document.getElementById('novoRepresentanteDiscipulado').value = '';
+      document.getElementById('novoRepresentanteEconomo').value = '';
+      salvarDados();
+      atualizarPainelProfessor();
+      atualizarRanking();
+    }
+
+    function adicionarAtividadeProfessor() {
+      const nome = document.getElementById('novaAtividadeNomeProfessor').value.trim();
+      const pontos = parseInt(document.getElementById('novaAtividadePontosProfessor').value, 10);
+
+      if (!nome || isNaN(pontos) || pontos <= 0) {
+        alert('Preencha o nome da atividade e os pontos.');
+        return;
+      }
+
+      dados.atividades.push({ nome: nome, pontos: pontos });
+      document.getElementById('novaAtividadeNomeProfessor').value = '';
+      document.getElementById('novaAtividadePontosProfessor').value = '';
+      salvarDados();
+      atualizarPainelProfessor();
+      atualizarRanking();
+    }
+
+    function marcarAtividadeClasseProfessor() {
+      const classeIndex = document.getElementById('selectClasseProfessor').value;
+      const atividadeIndex = document.getElementById('selectAtividadeProfessor').value;
+
+      if (classeIndex === '' || atividadeIndex === '') {
+        alert('Selecione a classe e a atividade.');
+        return;
+      }
+
+      const classe = dados.classes[Number(classeIndex)];
+      const atividade = dados.atividades[Number(atividadeIndex)];
+
+      if (!Array.isArray(classe.concluidas)) classe.concluidas = [];
+
+      if (classe.concluidas.indexOf(atividade.nome) !== -1) {
+        alert('Essa atividade já foi contabilizada para esta classe.');
+        return;
+      }
+
+      classe.concluidas.push(atividade.nome);
+      classe.pontos = (classe.pontos || 0) + atividade.pontos;
+      salvarDados();
+      atualizarPainelProfessor();
+      atualizarRanking();
+    }
+
+    function somarOfertaClasse() {
+      const classeIndex = document.getElementById('selectClasseOferta').value;
+      const valor = parseInt(document.getElementById('valorOferta').value, 10);
+
+      if (classeIndex === '') {
+        alert('Selecione a classe.');
+        return;
+      }
+
+      if (isNaN(valor) || valor <= 0) {
+        alert('Informe um valor de oferta válido.');
+        return;
+      }
+
+      const classe = dados.classes[Number(classeIndex)];
+      if (!Array.isArray(classe.concluidas)) classe.concluidas = [];
+
+      classe.pontos = (classe.pontos || 0) + valor;
+      classe.concluidas.push('OFERTA: R$ ' + valor);
+
+      document.getElementById('valorOferta').value = '';
+      salvarDados();
+      atualizarPainelProfessor();
+      atualizarRanking();
+    }
+
+    function marcarStatus(index, status) {
+      dados.alunos[index].status = status;
+      salvarDados();
+      atualizarPainelProfessor();
+    }
+
+    function removerAluno(index) {
+      if (confirm('Deseja remover este aluno?')) {
+        dados.alunos.splice(index, 1);
+        salvarDados();
+        atualizarPainelProfessor();
+      }
+    }
+
+    function salvarChamadaDia() {
+      const hoje = new Date().toLocaleDateString('pt-BR');
+      dados.alunos.forEach(function(aluno) {
+        aluno.historico.push(hoje + ': ' + aluno.status);
+      });
+      salvarDados();
+      alert('Chamada do dia salva com sucesso.');
+    }
+
+    function atualizarPainelProfessor() {
+      document.getElementById('dataHoje').textContent = new Date().toLocaleDateString('pt-BR');
+
+      const lista = document.getElementById('listaAlunos');
+      const tabela = document.getElementById('tabelaRelatorio');
+      const listaClasses = document.getElementById('listaClasses');
+      const listaAtividadesProfessor = document.getElementById('listaAtividadesProfessor');
+      const selectClasseProfessor = document.getElementById('selectClasseProfessor');
+      const selectAtividadeProfessor = document.getElementById('selectAtividadeProfessor');
+      const selectClasseOferta = document.getElementById('selectClasseOferta');
+
+      lista.innerHTML = '';
+      tabela.innerHTML = '';
+      listaClasses.innerHTML = '';
+      listaAtividadesProfessor.innerHTML = '';
+      selectClasseProfessor.innerHTML = '<option value="">Selecione uma classe</option>';
+      selectAtividadeProfessor.innerHTML = '<option value="">Selecione uma atividade</option>';
+      selectClasseOferta.innerHTML = '<option value="">Selecione uma classe</option>';
+
+      let presentes = 0;
+      let faltas = 0;
+      let atrasos = 0;
+
+      dados.alunos.forEach(function(aluno, index) {
+        if (aluno.status === 'Presente') presentes++;
+        if (aluno.status === 'Falta') faltas++;
+        if (aluno.status === 'Atraso') atrasos++;
+
+        const div = document.createElement('div');
+        div.className = 'aluno-item';
+        div.innerHTML =
+          '<div class="aluno-info">' +
+            '<h4>' + aluno.nome + '</h4>' +
+            '<p>Turma: ' + aluno.turma + ' | Status atual: <strong>' + aluno.status + '</strong></p>' +
+          '</div>' +
+          '<div class="acoes">' +
+            '<button type="button" class="presente" onclick="marcarStatus(' + index + ', \'Presente\')">Presente</button>' +
+            '<button type="button" class="falta" onclick="marcarStatus(' + index + ', \'Falta\')">Falta</button>' +
+            '<button type="button" class="atraso" onclick="marcarStatus(' + index + ', \'Atraso\')">Atraso</button>' +
+            '<button type="button" class="btn-danger" onclick="removerAluno(' + index + ')">Remover</button>' +
+          '</div>';
+        lista.appendChild(div);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + aluno.nome + '</td><td>' + aluno.turma + '</td><td>' + aluno.status + '</td>';
+        tabela.appendChild(tr);
+      });
+
+      dados.classes.forEach(function(classe, index) {
+        const itemClasse = document.createElement('div');
+        itemClasse.className = 'aluno-item';
+        itemClasse.innerHTML =
+          '<div class="aluno-info">' +
+            '<h4>' + classe.nome + '</h4>' +
+            '<p><strong>Professor / Moderador(a):</strong> ' + (classe.professor || '-') + '</p>' +
+            '<p><strong>Coordenador de PG:</strong> ' + (classe.coordenadorPG || '-') + '</p>' +
+            '<p><strong>Secretário(a):</strong> ' + (classe.secretario || '-') + '</p>' +
+            '<p><strong>Comunhão:</strong> ' + (classe.comunhao || '-') + '</p>' +
+            '<p><strong>Relacionamento:</strong> ' + (classe.relacionamento || '-') + '</p>' +
+            '<p><strong>Missão:</strong> ' + (classe.missao || '-') + '</p>' +
+            '<p><strong>Discipulado:</strong> ' + (classe.discipulado || '-') + '</p>' +
+            '<p><strong>Ecônomo:</strong> ' + (classe.economo || '-') + '</p>' +
+            '<p><strong>Pontos acumulados:</strong> ' + (classe.pontos || 0) + '</p>' +
+          '</div>';
+        listaClasses.appendChild(itemClasse);
+
+        const optionClasse1 = document.createElement('option');
+        optionClasse1.value = index;
+        optionClasse1.textContent = classe.nome;
+        selectClasseProfessor.appendChild(optionClasse1);
+
+        const optionClasse2 = document.createElement('option');
+        optionClasse2.value = index;
+        optionClasse2.textContent = classe.nome;
+        selectClasseOferta.appendChild(optionClasse2);
+      });
+
+      dados.atividades.forEach(function(atividade, index) {
+        const itemAtividade = document.createElement('div');
+        itemAtividade.className = 'aluno-item';
+        itemAtividade.innerHTML =
+          '<div class="aluno-info">' +
+            '<h4>' + atividade.nome + '</h4>' +
+            '<p>Vale ' + atividade.pontos + ' pontos</p>' +
+          '</div>';
+        listaAtividadesProfessor.appendChild(itemAtividade);
+
+        const optionAtividade = document.createElement('option');
+        optionAtividade.value = index;
+        optionAtividade.textContent = atividade.nome + ' (+' + atividade.pontos + ' pts)';
+        selectAtividadeProfessor.appendChild(optionAtividade);
+      });
+
+      document.getElementById('totalAlunos').textContent = dados.alunos.length;
+      document.getElementById('totalPresentes').textContent = presentes;
+      document.getElementById('totalFaltas').textContent = faltas;
+      document.getElementById('totalAtrasos').textContent = atrasos;
+    }
+
+    function atualizarRanking() {
+      const tabelaRanking = document.getElementById('tabelaRanking');
+      if (!tabelaRanking) return;
+
+      tabelaRanking.innerHTML = '';
+      const ranking = dados.classes.slice().sort(function(a, b) {
+        return (b.pontos || 0) - (a.pontos || 0);
+      });
+
+      ranking.forEach(function(classe, posicao) {
+        const tr = document.createElement('tr');
+        const atividadesTexto = Array.isArray(classe.concluidas) && classe.concluidas.length
+          ? classe.concluidas.join(', ')
+          : 'Nenhuma';
+
+        tr.innerHTML =
+          '<td>' + (posicao + 1) + 'º</td>' +
+          '<td>' + classe.nome + '</td>' +
+          '<td>' + (classe.pontos || 0) + '</td>' +
+          '<td>' + atividadesTexto + '</td>';
+        tabelaRanking.appendChild(tr);
+      });
+    }
+
+    function exportarDados() {
+      const conteudo = JSON.stringify(dados, null, 2);
+      const blob = new Blob([conteudo], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'dados_chamada_igreja.json';
+      link.click();
+    }
+
+    function limparTudo() {
+      if (confirm('Tem certeza que deseja apagar todos os dados?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        dados = { atividades: [], classes: [], alunos: [] };
+        salvarDados();
+        atualizarPainelProfessor();
+        atualizarRanking();
+      }
+    }
+
+    atualizarPainelProfessor();
+    atualizarRanking();
+  </script>
+</body>
+</html>
